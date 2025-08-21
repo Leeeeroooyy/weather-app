@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Weather app</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="src/main.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Weather</h1>
+        <p>JavaScript only</p>
+        <span class="badge" id="cityBadge">No city selected</span>
+    </header>
+
+    <div class="card">
+        <div class="api-group">
+            <div>
+                <label for="apiKey">OpenWeatherMap API key</label>
+                <input type="password" id="apiKey" placeholder="Enter API key">
+                <div class="small">The key is stored only in your browser</div>
+            </div>
+            <button id="saveKeyBtn" title="Save API key">Save</button>
+        </div>
+    </div>
+
+    <hr class="sep"/>
+
+    <div class="controls">
+        <div class="input-group">
+            <label for="cityInput">City</label>
+            <input type="text" id="cityInput" placeholder="Enter City" autocomplete="off"/>
+            <ul id="suggestions"></ul>
+        </div>
+    <button id="loadBtn" title="Load forecast for selected city">Show forecast</button>
+    <button id="useLocationBtn" title="Use my geolocation">My location</button>
+    </div>
+    <div id="status" class="status">Loading...</div>
+
+    <div class="table-wrap">
+        <table id="forecastTable" class="table">
+            <thead>
+            <tr>
+                <th>Time</th>
+                <th>Temp</th>
+                <th>Feels like</th>
+                <th>Weather</th>
+                <th>Wind</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td colspan="5">Data will appear after selecting a city</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-note">
+        Dates and time are formatting only in your browser.
+    </div>
+</div>
+</body>
+</html>
